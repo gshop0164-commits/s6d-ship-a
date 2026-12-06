@@ -16,6 +16,8 @@ function gate(text: string): string {
   if (n < 1 || n > 140) throw new Error(`gate: ${n} characters, need 1-140`);
   if (clean.includes('\n')) throw new Error('gate: must be a single line');
   if (!/\S/.test(clean)) throw new Error('gate: must not be only whitespace');
+  // A Friday ship lie should name the thing being shipped.
+  if (!/deploy|ship/i.test(clean)) throw new Error('gate: line must mention shipping or deploying');
   return clean;
 }
 
